@@ -1,5 +1,11 @@
 import { useState } from 'react'
-import { EXTRA_OEM_MATRIX, KNOWLEDGE_LAYERS, OEM_BENCHMARKS } from '../data/hmiCockpitData'
+import {
+  COCKPIT_SCREEN_ROLES,
+  EXTRA_OEM_MATRIX,
+  HMI_VS_APP_MATRIX,
+  KNOWLEDGE_LAYERS,
+  OEM_BENCHMARKS,
+} from '../data/hmiCockpitData'
 
 const MEDIA_BASE = import.meta.env.BASE_URL
 
@@ -53,6 +59,65 @@ export function KnowledgeArchitectureSection() {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Embedded Feishu Reference Tables (Untruncated Sync) */}
+        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <div className="cockpit-card min-w-0 overflow-hidden rounded-2xl">
+            <div className="border-b border-[var(--border-hairline)] px-5 py-3.5">
+              <h3 className="text-sm font-semibold text-[var(--ink-primary)]">
+                飞书原表同步 · HMI 与普通 App UI 的七维硬性差异
+              </h3>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[440px] text-left text-xs">
+                <thead className="border-b border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--ink-muted)]">
+                  <tr>
+                    <th className="px-4 py-2.5 font-medium">维度</th>
+                    <th className="px-4 py-2.5 font-medium">普通 App</th>
+                    <th className="px-4 py-2.5 font-medium">车载 HMI</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--border-hairline)]">
+                  {HMI_VS_APP_MATRIX.map((row) => (
+                    <tr key={row.dimension} className="hover:bg-[var(--bg-elevated)]/60">
+                      <td className="px-4 py-2.5 font-semibold text-[var(--ink-primary)]">{row.dimension}</td>
+                      <td className="px-4 py-2.5 text-[var(--ink-secondary)]">{row.normalApp}</td>
+                      <td className="px-4 py-2.5 font-medium text-[var(--adas-blue)]">{row.vehicleHmi}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="cockpit-card min-w-0 overflow-hidden rounded-2xl">
+            <div className="border-b border-[var(--border-hairline)] px-5 py-3.5">
+              <h3 className="text-sm font-semibold text-[var(--ink-primary)]">
+                飞书原表同步 · 智能座舱六类屏幕职责分工矩阵
+              </h3>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[460px] text-left text-xs">
+                <thead className="border-b border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--ink-muted)]">
+                  <tr>
+                    <th className="px-4 py-2.5 font-medium">屏幕载体</th>
+                    <th className="px-4 py-2.5 font-medium">核心作用</th>
+                    <th className="px-4 py-2.5 font-medium">设计重点</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--border-hairline)]">
+                  {COCKPIT_SCREEN_ROLES.map((row) => (
+                    <tr key={row.screen} className="hover:bg-[var(--bg-elevated)]/60">
+                      <td className="px-4 py-2.5 font-semibold text-[var(--ink-primary)]">{row.screen}</td>
+                      <td className="px-4 py-2.5 text-[var(--ink-secondary)]">{row.role}</td>
+                      <td className="px-4 py-2.5 text-[var(--safe-green)]">{row.focus}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
 
         {/* Interactive OEM Real-Photo Benchmark Explorer */}

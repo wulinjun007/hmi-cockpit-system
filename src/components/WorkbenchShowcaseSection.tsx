@@ -43,7 +43,7 @@ function WorkbenchFlowSvg({ steps, title }: { steps: FlowStep[]; title: string }
       </div>
       <svg
         viewBox={`0 0 ${totalW} ${svgH}`}
-        className="h-auto w-full min-w-[540px]"
+        className="h-auto w-full min-w-[480px] lg:min-w-0"
         role="img"
         aria-label={`${title} 中文工作流架构图`}
       >

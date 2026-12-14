@@ -376,3 +376,23 @@ export const EXTRA_OEM_MATRIX = [
   { brand: '小米澎湃 OS', focus: '人车家生态硬件外设挂载 + 物理按键磁吸扩展 + 手机同源动效' },
   { brand: 'CarPlay / AAOS', focus: '严格驾驶模板（Template）与行车文本字数/列表深度硬性法规限制' },
 ]
+
+export const HMI_VS_APP_MATRIX = [
+  { dimension: '使用环境', normalApp: '静止、注意力集中', vehicleHmi: '移动、注意力分散' },
+  { dimension: '操作时间', normalApp: '可以长时间浏览', vehicleHmi: '必须快速完成' },
+  { dimension: '信息密度', normalApp: '可高可低', vehicleHmi: '必须克制' },
+  { dimension: '容错要求', normalApp: '中等', vehicleHmi: '极高' },
+  { dimension: '安全要求', normalApp: '体验问题', vehicleHmi: '可能影响驾驶安全' },
+  { dimension: '输入方式', normalApp: '触控为主', vehicleHmi: '触控、语音、方向盘、实体键、多屏联动' },
+  { dimension: '反馈方式', normalApp: '视觉为主', vehicleHmi: '视觉、声音、动效、触觉、语音' },
+]
+
+export const COCKPIT_SCREEN_ROLES = [
+  { screen: '仪表屏', role: '驾驶核心信息', focus: '速度、挡位、能耗、报警、辅助驾驶状态' },
+  { screen: '中控屏', role: '控车、导航、娱乐、设置', focus: '功能组织、任务效率、状态反馈' },
+  { screen: 'HUD', role: '前挡风信息提示', focus: '极简、低干扰、强安全' },
+  { screen: '副驾屏', role: '娱乐、导航辅助', focus: '隐私、联动、娱乐体验' },
+  { screen: '后排屏', role: '娱乐、空调、座椅', focus: '简单、遥控、内容消费' },
+  { screen: '手机互联', role: 'CarPlay / Android Auto', focus: '映射规范、车机兼容' },
+]
+

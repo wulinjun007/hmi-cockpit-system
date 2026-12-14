@@ -15,11 +15,12 @@
 - 接入 `MotionConfig reducedMotion="user"` 与 `@media (prefers-reduced-motion: reduce)`，弹簧曲线标定为 `stiffness: 260, damping: 28`。
 - 为三分支状态机（正常执行 / 模型超时 / 人工退回）补齐节点点击跳转、播放/暂停与键盘 `ArrowLeft` / `ArrowRight` 步进控制。
 
-## Pass 4 · 响应式布局审计与媒体资产全链路修复
-- 核查所有 14 项 `src/` 引用媒体均存在于 `public/media/`（0 缺失），并将 `adas-lidar-vehicle.webp` 与 `ev-charging-bay.webp` 补入仿真器双图参照卡。
-- 为 `ExpertTeardownSection` 12 列网格子项补齐 `min-w-0`，为 `WorkbenchShowcaseSection` 排名表设置 `min-w-[460px]` 横向滚动容器并将中文 SVG 节点宽度由 `148` 扩至 `156`，消除小屏文字挤压与溢出隐患。
-- 注：本轮调用 `browser` 子代理连接 Chrome DevTools 时因浏览器远程调试授权弹窗等待超时（`Allow remote debugging?`），待用户在 Chrome 点击允许后即可执行实时双视口截图与交互复核。
+## Pass 4 · 真实 Chrome 双视口（1440px / 390px）与飞书同步审计
+- 启动 Chrome 代理同步巡检用户已打开的飞书页（`主业：HMI-设计知识库`，含 361 个 block、14 个一级章节、9 张内嵌 Canvas 表格及 23 个子节点）与已上线站 `https://wulinjun007.github.io/hmi-cockpit-system/`。
+- **实机 QA 发现并修复 3 项具体问题**：
+  1. **Mobile 390px 横向溢出（`scrollWidth: 503px`）**：根因是 `#expert-spec` 中原始飞书 URL 等宽段落未允许断词（`scrollWidth: 466px`），为该 `<p>` 补充 `break-all` 彻底消除移动端 113px 黑边溢出；
+  2. **Desktop 1440px 工作台 SVG 容器微溢出（12px）**：将 `WorkbenchFlowSvg` 的 `min-w-[540px]` 调整为 `min-w-[480px] lg:min-w-0`，桌面端无横向滚动条且保持双端 `overlapCount=0 / clippedCount=0`；
+  3. **飞书原表窄栏截断补全**：Chrome 巡检发现飞书内置表格 `ezjNPX`（HMI vs 普通 App UI）和 `0DaGfp`（六类屏幕）在 344px 画布第 3 列存在文字截断；已通过 `lark-cli sheets +csv-get` 拉取完整全量单元格并同步至 `#architecture` 双表格面板。
 
-## Pass 5 · 门禁终检、双轨构建与 GitHub Pages 发布
-- 重新执行 `npm run audit:slop`（`100/100 [PASS]`）、`npm run lint`（`0 errors / 0 warnings`）、`npm run build`（`dist/`）与 `npm run build:standalone`（`dist-standalone/index.html` 单文件快照）。
-- 推送独立 Git 仓库至 `wulinjun007/hmi-cockpit-system`（`main` 与 `gh-pages` 分支）并启用 GitHub Pages 公网访问。
+## Pass 5 · 门禁终检、双轨重构与线上复核
+- 重新执行 `npm run audit:slop`（`100/100 [PASS]`）、`npm run lint`（`0 errors / 0 warnings`）、`npm run build`（`dist/`）与 `npm run build:standalone`（`dist-standalone/index.html`），重新部署 `main` 与 `gh-pages` 并在真实 Chrome 中完成二次零误差复检。

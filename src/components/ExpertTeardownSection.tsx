@@ -75,7 +75,7 @@ export function ExpertTeardownSection() {
               <Layers3 className="h-4 w-4" aria-hidden="true" />
               <span>原始输入需求（宽泛表述）</span>
             </div>
-            <p className="mt-3 rounded-lg bg-[var(--bg-elevated)] p-3 font-mono text-xs leading-relaxed text-[var(--ink-secondary)]">
+            <p className="mt-3 break-all rounded-lg bg-[var(--bg-elevated)] p-3 font-mono text-xs leading-relaxed text-[var(--ink-secondary)]">
               {REWRITTEN_SPEC.originalPrompt}
             </p>
             <p className="mt-3 text-xs text-[var(--ink-muted)]">
