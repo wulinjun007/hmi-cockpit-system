@@ -20,7 +20,8 @@
 - **实机 QA 发现并修复 3 项具体问题**：
   1. **Mobile 390px 横向溢出（`scrollWidth: 503px`）**：根因是 `#expert-spec` 中原始飞书 URL 等宽段落未允许断词（`scrollWidth: 466px`），为该 `<p>` 补充 `break-all` 彻底消除移动端 113px 黑边溢出；
   2. **Desktop 1440px 工作台 SVG 容器微溢出（12px）**：将 `WorkbenchFlowSvg` 的 `min-w-[540px]` 调整为 `min-w-[480px] lg:min-w-0`，桌面端无横向滚动条且保持双端 `overlapCount=0 / clippedCount=0`；
-  3. **飞书原表窄栏截断补全**：Chrome 巡检发现飞书内置表格 `ezjNPX`（HMI vs 普通 App UI）和 `0DaGfp`（六类屏幕）在 344px 画布第 3 列存在文字截断；已通过 `lark-cli sheets +csv-get` 拉取完整全量单元格并同步至 `#architecture` 双表格面板。
+  3. **飞书原表窄栏截断补全**：Chrome 巡检发现飞书内置表格 `ezjNPX`（HMI vs 普通 App UI）和 `0DaGfp`（六类屏幕）在 344px 画布第 3 列存在文字截断；已通过 `lark-cli sheets +csv-get` 拉取完整全量单元格并同步至 `#architecture` 双表格面板；
+  4. **消除根域 `/favicon.ico` 404**：为 `index.html` 补充内联座舱仪表 SVG favicon，消除控制台最后 1 条 404 报错。
 
 ## Pass 5 · 门禁终检、双轨重构与线上复核
 - 重新执行 `npm run audit:slop`（`100/100 [PASS]`）、`npm run lint`（`0 errors / 0 warnings`）、`npm run build`（`dist/`）与 `npm run build:standalone`（`dist-standalone/index.html`），重新部署 `main` 与 `gh-pages` 并在真实 Chrome 中完成二次零误差复检。
